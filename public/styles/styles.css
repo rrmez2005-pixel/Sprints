@@ -137,17 +137,37 @@ nav {
     justify-content: space-between;
 }
 
+/*Example 2. So instead of just the image being green the whole text and image are green as one
+, along with this it also uses the same code except one the other one for the modal are made as a button, 
+this uses the old a href code joey made just a little reworked to fit the copied code from the modal login*/
 .tradesLink {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     padding: 5px 10px;
     text-decoration: none;
     color: inherit;
+    border-radius: 1rem;
+    transition: background-color 0.3s;
 }
 
 .tradesLink:hover {
-    background-color: rgb(38, 185, 58);
-    border-radius:1rem;
+    background-color: #0f9e22;
+    color: white;
+}
+
+.tradesLink-swing {
+    max-width: 0;
+    opacity: 0;
+    margin-left: 0;
+    overflow: hidden;
+    white-space: nowrap; /*GRC trades is two words so it, we need white space so it stays as one line*/
+    transition: max-width 0.35s, opacity 0.25s, margin-left 0.35s;
+}
+
+.tradesLink:hover .tradesLink-swing {
+    max-width: 150px; /*slightly longer to fix GRC trades*/
+    opacity: 1;
+    margin-left: 8px;
 }
 
 .GRCtrades {
