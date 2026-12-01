@@ -57,7 +57,7 @@ function requireLogin(req, res, next) {
 }
 
 //Add middleware to pass logged in features to partials
-app.use((req,res, next)=> {
+app.use((req,res, next) => {
     res.locals.isLoggedIn = !! req.session.loggedIn;
     next();
 });
