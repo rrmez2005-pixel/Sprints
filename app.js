@@ -85,7 +85,7 @@ app.post('/login', (req, res) => {
 // destroy the session and redirect to the home page
 app.get('/logout', (req, res) => {
     req.session.destroy(() => {
-        res.redirect('/login');
+        res.redirect('/');
     });
 });
 
@@ -133,7 +133,7 @@ app.post('/submit-job', requireLogin, async(req, res) => {
 });
 
 //Add a route for the confirmation page
-app.get('/confirm', async(req,res) => {
+app.get('/confirm', requireLogin, async(req,res) => {
     try{
         const [jobs] = await 
         pool.query('SELECT * FROM jobs');
