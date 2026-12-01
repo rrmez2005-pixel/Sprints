@@ -16,3 +16,6 @@ filter.addEventListener('change', function() {
     const value = this.value === "none" ? "" : this.value;
     table.column(4).search(value).draw();
 });
+
+
+

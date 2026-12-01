@@ -49,12 +49,18 @@ app.use(session({
 
 // Added middleware to protect admin routes
 function requireLogin(req, res, next) {
-    if (req.session. loggedIn) {
+    if (req.session.loggedIn) {
         next();
     } else {
         res.redirect('/login');
     }
 }
+
+//Add middleware to pass logged in features to partials
+app.use((req,res, next)=> {
+    res.locals.isLoggedIn = !! req.session.loggedIn;
+    next();
+});
 
 //Define a default route ("/")
 app.get('/', async(req,res) => {
@@ -76,7 +82,7 @@ app.post('/login', (req, res) => {
     if (username === process.env.ADMIN_USER &&
         password === process.env.ADMIN_PASSWORD) {
         req.session.loggedIn = true;
-        res.redirect('/add-job');
+        res.redirect('/jobs');
     } else {
         res.render('login', { error: 'Invalid username or password' });
     }

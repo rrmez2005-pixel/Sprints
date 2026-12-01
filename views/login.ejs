@@ -4,10 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin login</title>
-  <link rel="stylesheet" href="/styles/styles.css">
+  <link rel="stylesheet" href="/addjobstyles/styles.css">
+  <link rel="stylesheet" href="styles/hamburger.css">
+  <script src="scripts/script.js" defer></script>
 </head>
 <body>
   <div id="main">
+    <!-- hamburger menu partial -->
+        <%- include('partials/hamb') %>
+
     <h1>Admin Login</h1>
 
     <% if (error) { %>
