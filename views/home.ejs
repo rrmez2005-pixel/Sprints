@@ -108,17 +108,8 @@
                     columnDefs: [
                         { orderable: false, targets: 7 },
                         {responsivePriority: 1, targets: 0},
-                        {responsivePriority: 2, targets: -1}
-                    ],
-                    columns: [
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        {orderSequence: ['', 'desc', 'asc']},
-                        null
+                        {responsivePriority: 2, targets: -1},
+                        {targets: 6, type:'date', className: 'dt-left', orderSequence: ['asc', 'desc', '']}
                     ],
                     layout: {
                     topStart: null,
