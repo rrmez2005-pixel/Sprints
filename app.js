@@ -47,19 +47,12 @@ app.use(session({
     saveUninitialized: false,
 }));
 
-// Added middleware to expose loggedIn status and loginError to all EJS templates
-app.use(session({
-    secret: process.env.SESSION_SECRET,
-    resave: false,
-    saveUninitialized: false,
-}))
-
 // Added middleware to protect admin routes
 function requireLogin(req, res, next) {
     if (req.session. loggedIn) {
         next();
     } else {
-        res.redirect('/modal');
+        res.redirect('/login');
     }
 }
 
@@ -85,20 +78,24 @@ app.post('/login', (req, res) => {
         req.session.loggedIn = true;
         res.redirect('/add-job');
     } else {
-        req.session.loginError = 'Invalid username or password';
+        res.render('login', { error: 'Invalid username or password' });
     }
 });
 
 // destroy the session and redirect to the home page
 app.get('/logout', (req, res) => {
     req.session.destroy(() => {
-        res.redirect('/');
+        res.redirect('/login');
     });
 });
 
 //Add a route to the page to for adding jobs
 app.get('/add-job', requireLogin, (req,res) => {
     res.render('addjob');
+});
+
+app.get('/login', (req, res) => {
+    res.render('login', { error: null });
 });
 
 //Add a route to process job postings
