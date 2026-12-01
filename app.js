@@ -9,6 +9,8 @@ import mysql2 from 'mysql2';
 import dotenv from 'dotenv';
 dotenv.config();
 
+import session from 'express-session';
+
 //Creates a connection pool
 const pool = mysql2.createPool({
     host: process.env.DB_HOST,
@@ -38,6 +40,29 @@ app.set('view engine', 'ejs');
 //Access form data through req.body
 app.use(express.urlencoded({extended: true}));
 
+// session middleware
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+}));
+
+// Added middleware to expose loggedIn status and loginError to all EJS templates
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+}))
+
+// Added middleware to protect admin routes
+function requireLogin(req, res, next) {
+    if (req.session. loggedIn) {
+        next();
+    } else {
+        res.redirect('/modal');
+    }
+}
+
 //Define a default route ("/")
 app.get('/', async(req,res) => {
     try{
@@ -51,13 +76,33 @@ app.get('/', async(req,res) => {
     } 
 });
 
+app.post('/login', (req, res) => {
+    const username = req.body.username;
+    const password = req.body.password;
+
+    if (username === process.env.ADMIN_USER &&
+        password === process.env.ADMIN_PASSWORD) {
+        req.session.loggedIn = true;
+        res.redirect('/add-job');
+    } else {
+        req.session.loginError = 'Invalid username or password';
+    }
+});
+
+// destroy the session and redirect to the home page
+app.get('/logout', (req, res) => {
+    req.session.destroy(() => {
+        res.redirect('/');
+    });
+});
+
 //Add a route to the page to for adding jobs
-app.get('/add-job', (req,res) => {
+app.get('/add-job', requireLogin, (req,res) => {
     res.render('addjob');
 });
 
 //Add a route to process job postings
-app.post('/submit-job', async(req, res) => {
+app.post('/submit-job', requireLogin, async(req, res) => {
     const job = req.body;
     job.timestamp = new Date();
     console.log(job);
@@ -116,14 +161,6 @@ app.get('/jobs', async(req,res) => {
         console.error("Database error: " + err);
         res.status(500).send("Database error occured.");
     } 
-});
-
-// app.get('/announcements', (req,res) => {
-//     res.render('announcement', { jobs, formatDate });
-// });
-
-app.get("/modal-login", (req, res) => {
-    res.render("modal-login");
 });
 
 //Start the server on the desginated port
