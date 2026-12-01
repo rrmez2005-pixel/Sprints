@@ -148,7 +148,7 @@ app.get('/confirm', async(req,res) => {
 });
 
 //Add a route for the jobs board page
-app.get('/jobs', async(req,res) => {
+app.get('/jobs', requireLogin, async(req,res) => {
     try {
         const [jobs] = await
         pool.query('SELECT * FROM jobs ORDER by timestamp DESC, id DESC');
