@@ -6,14 +6,17 @@
         <a href="https://www.greenriver.edu/index.html">
             <img id="GRCimage" src="/images/GRC.png" alt="Green River College Logo">
         </a>
+        <!-- Only show these links if the user is logged in -->
         <a href="/">Home</a>
         <% if(!isLoggedIn) { %>
             <a href="/login" id="sign-in">Sign in</a>
         <% } else { %>
+            <!-- Only shown to admin, links are only visible if not logged out -->
             <a href="/logout" id="sign-out">Sign out</a>
             <a href="/jobs" id="admin-link">Job board</a>
             <a href="/add-job">Add job</a>
         <%}%>
+        <!-- Help menu which links back to GRC support services -->
         <a href="https://www.greenriver.edu/students/student-support-and-services/index.html">Help</a>
     </div>
 
