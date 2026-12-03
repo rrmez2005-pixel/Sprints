@@ -138,9 +138,6 @@ nav {
     justify-content: space-between;
 }
 
-/*Example 2. So instead of just the image being green the whole text and image are green as one
-, along with this it also uses the same code except one the other one for the modal are made as a button, 
-this uses the old a href code joey made just a little reworked to fit the copied code from the modal login*/
 .tradesLink {
     display: inline-flex;
     align-items: center;

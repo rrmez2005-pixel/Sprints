@@ -9,8 +9,8 @@ function closeSidebar() {
     document.getElementById('overlay').style.display = 'none';
 }
 
-const filter = document.getElementById("trades-filter");
-const table = new DataTable("#jobtable");
+const filter = document.getElementById("trades-filter"); //filter for our trades dropdown
+const table = new DataTable("#jobtable"); //initialize the datatable
 
 filter.addEventListener('change', function() {
     const value = this.value === "none" ? "" : this.value;

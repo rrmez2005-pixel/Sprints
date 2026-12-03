@@ -109,11 +109,13 @@ button {
     border-radius:.5rem;
 }
 
+/* Hover effect for buttons */
 button:hover {
     background-color:rgb(0, 153, 224);
     color:green;
 }
 
+/* Error messages for form validation */
 .err {
     color:red;
     display:none;
