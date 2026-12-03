@@ -128,7 +128,6 @@ app.post('/submit-job', requireLogin, async(req, res) => {
     try{
         const [result] = await pool.execute(sql, params);    
         job.id = result.insertId;
-
         console.log("A new row was inserted with ID: " + job.id);
         res.render('confirm', { job });
     } catch (err) {
@@ -143,7 +142,6 @@ app.get('/confirm', requireLogin, async(req,res) => {
     try{
         const [jobs] = await 
         pool.query('SELECT * FROM jobs');
-        console.log(jobs);
         //gets the job that was last added to the datbase
         const job = jobs[jobs.length - 1];
         res.render('confirm', { job });
@@ -158,7 +156,6 @@ app.get('/jobs', requireLogin, async(req,res) => {
     try {
         const [jobs] = await
         pool.query('SELECT * FROM jobs ORDER by timestamp DESC, id DESC');
-        console.log(jobs);
         res.render('jobs', { jobs, formatDate });
     } catch (err) {
         console.error("Database error: " + err);
