@@ -4,22 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin login</title>
-  <link rel="stylesheet" href="/addjobstyles/styles.css">
+
+  <link rel="stylesheet" href="styles/loginstyles.css">
   <link rel="stylesheet" href="styles/hamburger.css">
   <script src="scripts/script.js" defer></script>
+
 </head>
 <body>
+  <!-- hamburger menu partial -->
+    <%- include('partials/hamb') %>
+    
   <div id="main">
-    <!-- hamburger menu partial -->
-        <%- include('partials/hamb') %>
 
     <h1>Admin Login</h1>
 
-    <% if (error) { %>
-      <p class="login-error"><%= error %></p>
-    <% } %>
-
     <form action="/login" method="post">
+      <% if (error) { %>
+        <p class="login-error"><%= error %></p>
+      <% } %>
+
       <label for="username">Username</label>
       <input type="text" id="username" name="username" value="<%= username %>" required>
 

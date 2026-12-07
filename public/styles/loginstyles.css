@@ -1,0 +1,53 @@
+* {
+    box-sizing:border-box;
+}
+
+body {
+    background-image: url("/images/banner.webp");
+    background-size:cover;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+/* Same layout as the add job page, but no white box behind everything */
+#main {
+    display:flex;
+    width:55%;
+    margin:0 auto;
+    flex-direction:column;
+}
+
+/* The shadow box around the login text boxes */
+form {
+    display:flex;
+    flex-direction:column;
+    gap: .5rem;
+    padding: 1rem;
+    background-color:white;
+    border-radius:1rem;
+}
+
+button {
+    padding:1rem;
+    color:white;
+    background-color:rgb(7, 190, 7);
+    border:none;
+    border-radius:.5rem;
+}
+
+/* Hover effect for buttons */
+button:hover {
+    background-color:rgb(0, 153, 224);
+    color:green;
+}
+
+/* Login error message */
+.login-error {
+    color:red;
+}
+
+input[type="text"],
+input[type="password"] {
+    padding:0.25rem;
+    font-size:1rem;
+}
