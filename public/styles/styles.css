@@ -1,10 +1,15 @@
+/* Home Page */
+/* Colors used throughout the site */
 :root {
     --primary-color:#09b4179f;
     --greenriver-green:rgb(22, 127, 8);
 }
+
 * {
     box-sizing:border-box;
 }
+
+/* Banner at the top of the page */
 #header {
     display:flex;
     flex-direction: column;
@@ -19,11 +24,6 @@
     padding:2rem;
     height:20rem;
     color:white;
-}
-
-nav {
-    display:flex;
-    justify-content:center;
 }
 
 /*Hamburger menu css */
@@ -78,6 +78,7 @@ nav {
     padding: 6px 10px;
 }
 
+/* Apply button */
 .apply {
     background-color:var(--greenriver-green);
     text-decoration: none;
@@ -87,42 +88,22 @@ nav {
     margin:.5rem 0;
 }
 
+/* Button hover */
 .apply:hover {
     background-color: orange;
 }
 
+/* Keeps button color changed after visiting the application link */
 .apply:visited {
     background-color:rgb(209, 116, 1);
 }
 
-#navigation {
-    display:flex;
-    gap:2rem;
-    flex-wrap:wrap;
-    justify-content:center;
-}
-
-#navigation a {
-    display:flex;
-    background-color:var(--greenriver-green);
-    color:white;
-    margin-top:1rem;
-    padding:1rem;
-    border-radius:1rem;
-    text-decoration:none;
-    align-self:center;
-    justify-content:center;
-    width:9rem;
-}
-
-#navigation a:hover {
-    background-color:blue;
-}
-
+/* Seperates main page content from page banner */
 #main {
     margin-top: 3.5rem;
 }
 
+/* GRC trades image */
 .GRCimage {
     max-width: 50px;
     max-height: 50px;
@@ -138,6 +119,7 @@ nav {
     justify-content: space-between;
 }
 
+/* GRC trades link (top right) */
 .tradesLink {
     display: inline-flex;
     align-items: center;
@@ -153,6 +135,7 @@ nav {
     color: white;
 }
 
+/* Button animation on hover (How the button swings outward) */
 .tradesLink-swing {
     max-width: 0;
     opacity: 0;
@@ -178,25 +161,30 @@ nav {
     overflow-x: auto;
 }
 
+/* Centers the filter menu */
 #filter {
     text-align: center;
 }
 
+/* Select filter menu */
 select{
     width: 11.25rem;
     height: 30px;
     
 }
 
+/* Overrides all browser default select menus, and sets it to one */
 #trades-filter,
 #trades-filter::picker(select) {
     appearance: base-select;
 }
 
+/* Changes select option color on hover */
 #trades-filter option:hover {
     background-color: orange;
 }
 
+/* Centers datatable search bar */
 .dt-search {
     text-align: center;
 }

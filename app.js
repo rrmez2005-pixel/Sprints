@@ -26,6 +26,7 @@ const app = express();
 //Define a port number for our server to listen on
 const PORT = 4000;
 
+//Takes a date value and makes it easier to read
 function formatDate(value) {
     return new Date(value).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'});
 }
@@ -40,14 +41,14 @@ app.set('view engine', 'ejs');
 //Access form data through req.body
 app.use(express.urlencoded({extended: true}));
 
-// session middleware
+//Session middleware
 app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
 }));
 
-// Added middleware to protect admin routes
+//Added middleware to protect admin routes
 function requireLogin(req, res, next) {
     if (req.session.loggedIn) {
         next();
@@ -97,7 +98,7 @@ app.post('/login', (req, res) => {
     }
 });
 
-// destroy the session and redirect to the home page
+//Destroy the session and redirect to the home page
 app.get('/logout', (req, res) => {
     req.session.destroy(() => {
         res.redirect('/');

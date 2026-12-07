@@ -1,7 +1,6 @@
-* {
-    box-sizing:border-box;
-}
+/* Same css format as the job form page */
 
+/* Sets the background of the page */
 body {
     background-image: url("/images/banner.webp");
     background-size:cover;
@@ -9,7 +8,7 @@ body {
     background-attachment:fixed;
 }
 
-/* Same layout as the add job page, but no white box behind everything */
+/* The main contents of the page */
 #main {
     display:flex;
     width:55%;
@@ -17,7 +16,7 @@ body {
     flex-direction:column;
 }
 
-/* The shadow box around the login text boxes */
+/* Login form */
 form {
     display:flex;
     flex-direction:column;
@@ -27,6 +26,7 @@ form {
     border-radius:1rem;
 }
 
+/* Log in button */
 button {
     padding:1rem;
     color:white;
@@ -35,7 +35,7 @@ button {
     border-radius:.5rem;
 }
 
-/* Hover effect for buttons */
+/* Hover effect for button */
 button:hover {
     background-color:rgb(0, 153, 224);
     color:green;
@@ -46,6 +46,7 @@ button:hover {
     color:red;
 }
 
+/* Input text boxes */
 input[type="text"],
 input[type="password"] {
     padding:0.25rem;
