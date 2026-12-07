@@ -13,6 +13,7 @@
     box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
 }
 
+/* Each button in the menu */
 .sidebar a {
     display: block;
     padding: 12px 20px;
@@ -22,11 +23,13 @@
     transition: background-color 0.3s, color 0.3s;
 }
 
+/* When a button in the menu is hovered */
 .sidebar a:hover {
     background-color: #0f9e22;
     color: white;
 }
 
+/* The empty space outside of the menu */
 .overlay {
     display: none;
     position: fixed;
@@ -38,6 +41,7 @@
     z-index: 99;
 }
 
+/* The icon */
 .hamburger {
     font-size: 24px;
     background: none;

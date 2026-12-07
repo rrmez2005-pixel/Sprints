@@ -75,6 +75,12 @@ app.get('/', async(req,res) => {
     } 
 });
 
+//Define the login route
+app.get('/login', (req, res) => {
+    res.render('login', { error: null, username: '' });
+});
+
+//Handles the login form
 app.post('/login', (req, res) => {
     const username = req.body.username;
     const password = req.body.password;
@@ -83,8 +89,11 @@ app.post('/login', (req, res) => {
         password === process.env.ADMIN_PASSWORD) {
         req.session.loggedIn = true;
         res.redirect('/jobs');
-    } else {
-        res.render('login', { error: 'Invalid username or password' });
+    } 
+    else {
+        res.render('login', { 
+            error: 'Invalid username or password',
+            username: username });
     }
 });
 
@@ -98,10 +107,6 @@ app.get('/logout', (req, res) => {
 //Add a route to the page to for adding jobs
 app.get('/add-job', requireLogin, (req,res) => {
     res.render('addjob');
-});
-
-app.get('/login', (req, res) => {
-    res.render('login', { error: null });
 });
 
 //Add a route to process job postings
