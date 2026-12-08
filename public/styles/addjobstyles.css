@@ -3,10 +3,13 @@
 }
 
 body {
+    min-height:100vh;
     min-height:100dvh;
     background-image: url("/images/banner.webp");
     background-size:cover;
     background-repeat:no-repeat;
+    background-position:center;
+    background-attachment:fixed;
 }
 
 main {
