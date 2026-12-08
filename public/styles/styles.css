@@ -188,6 +188,30 @@ select{
 .dt-search {
     text-align: center;
 }
+/* Centers add job button */
+#navigation {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content:center;
+}
+/* Styles the add job button */
+#navigation a {
+    display: flex;
+    background-color: var(--greenriver-green);
+    color: white;
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    text-decoration: none;
+    align-self: center;
+    justify-content: center;
+    width:10%;
+}
+/* Add job button turns orange when hovered */
+#navigation a:hover {
+    background-color: orange;
+}
 
 /* Mobile */
 @media (max-width: 450px) {

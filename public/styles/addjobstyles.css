@@ -3,6 +3,7 @@
 }
 
 body {
+    min-height:100dvh;
     background-image: url("/images/banner.webp");
     background-size:cover;
     background-repeat:no-repeat;
